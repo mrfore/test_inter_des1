@@ -1,0 +1,278 @@
+/* Стили страниц: about.html и т. д. */
+.cover {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+.cover-text {
+      padding: clamp(48px, 7vw, 112px) var(--g);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+h1 {
+      font-size: clamp(44px, 7.8vw, 132px);
+      line-height: .9;
+      letter-spacing: -.025em;
+    }
+
+h1 em { display: block; color: var(--accent); }
+
+.standfirst {
+      font-size: clamp(22px, 2vw, 30px);
+      line-height: 1.32;
+      max-width: 21em;
+      font-style: italic;
+    }
+
+.cover-photo {
+      background: var(--tint);
+      min-height: 620px;
+      position: relative;
+    }
+
+.cover-photo img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: grayscale(1);
+    }
+
+.essay {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(32px, 7vw, 120px);
+      padding: clamp(56px, 8vw, 128px) var(--g);
+      align-items: start;
+    }
+
+h2 {
+      font-size: clamp(38px, 5.8vw, 92px);
+      line-height: .96;
+      letter-spacing: -.015em;
+      margin: 16px 0 36px;
+    }
+
+.about-bio {
+      max-width: 32em;
+      font-size: 1.08em;
+    }
+
+.about-bio p { margin-bottom: 1.15em; }
+
+.about-bio p:last-child { margin-bottom: 0; }
+
+.path {
+      list-style: none;
+      margin-top: 40px;
+      border-top: 1px solid var(--ink);
+    }
+
+.path li {
+      display: grid;
+      grid-template-columns: 8.5em 1fr;
+      gap: 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+.path b {
+      font: italic 400 28px/1.2 var(--serif);
+      color: var(--accent);
+    }
+
+.reviews {
+      padding: clamp(56px, 7vw, 112px) var(--g);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+.principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 40px;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+.principles div {
+      border-top: 1px solid var(--ink);
+      padding-top: 20px;
+    }
+
+.principles h3 {
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+.principles p {
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.48;
+    }
+
+.quote-band {
+      background: var(--tint);
+      text-align: center;
+      padding: clamp(56px, 7vw, 112px) var(--g);
+      font: italic 400 clamp(30px, 4vw, 60px)/1.15 var(--serif);
+    }
+
+.qa {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+      border-top: 1px solid var(--ink);
+    }
+
+.qa details { border-bottom: 1px solid var(--line); }
+
+.qa summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.25;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+.qa summary::-webkit-details-marker { display: none; }
+
+.qa summary::after {
+      content: "+";
+      font: 400 24px/1 var(--sans);
+      color: var(--muted);
+      transition: transform .25s ease, color .25s ease;
+      flex-shrink: 0;
+    }
+
+.qa details[open] summary::after {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+.qa summary:hover { color: var(--accent); }
+
+.qa details p {
+      padding: 0 0 24px;
+      max-width: 36em;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+video {
+      display: block;
+      width: 100%;
+      max-width: 960px;
+      max-height: 80vh;
+      margin: 0 auto;
+      background: var(--ink);
+    }
+
+.section-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px 36px;
+      margin-top: 32px;
+    }
+
+.more {
+      display: inline-block;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 6px;
+    }
+
+.more:hover { color: var(--accent); border-color: var(--accent); }
+
+.contact h2 {
+      max-width: 11em;
+      margin: 24px auto 24px;
+    }
+
+@media (max-width: 1024px) {
+      .cover-photo { min-height: 500px; }
+      .essay { grid-template-columns: 1fr 1.2fr; gap: 40px; }
+      .principles { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+@media (max-width: 800px) {
+      body { font-size: 19px; }
+      .masthead { padding-top: 18px; }
+
+      .nav-bar {
+        justify-content: space-between;
+        padding: 0;
+        min-height: 48px;
+      }
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 0;
+        background: none;
+        color: inherit;
+        border: 0;
+        font: 500 12px var(--sans);
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .menu-icon { font-size: 20px; letter-spacing: 0; }
+      .lang-switch { position: static; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: calc(-1 * var(--g));
+        right: calc(-1 * var(--g));
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 28px 24px;
+        background: var(--paper);
+        border-top: 0;
+        border-bottom: 1px solid var(--ink);
+        box-shadow: 0 16px 32px rgba(29, 26, 23, .08);
+      }
+      .nav.open {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        max-height: calc(100vh - 100%);
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
+      }
+
+      .cover,
+      .essay {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-photo { order: -1; min-height: 0; aspect-ratio: 4/5; }
+      .cover-text { gap: 24px; padding-top: 36px; padding-bottom: 44px; }
+
+      .path li { grid-template-columns: 1fr; gap: 4px; }
+
+      .social { gap: 12px; }
+      .social-link { width: 100%; justify-content: center; }
+
+      footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .footer-dot { display: none; }
+    }
+
+@media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
